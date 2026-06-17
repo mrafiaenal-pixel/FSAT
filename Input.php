@@ -9,7 +9,7 @@ if (isset($_POST['kirim'])) {
     $rasa = $_POST['rasa'];
     $vr = $_POST['vr'];
     $telepon = $_POST['telepon'];
-    if(strlen($telepon) >= 12 || strlen($telepon) <= 8 ){
+    if (strlen($telepon) >= 12 || strlen($telepon) <= 8) {
         echo "masukan nomor telepon yang valid";
         exit;
     }
@@ -48,25 +48,68 @@ if (isset($_POST['kirim'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 </head>
 <style>
-    section {
-        min-height: 100vh;
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f7f6;
+        margin: 0;
         display: flex;
         justify-content: center;
         align-items: center;
+        min-height: 100vh;
     }
 
     .input {
-        height: 400px;
+        background: white;
+        padding: 30px;
         width: 400px;
-        border: 1px solid;
-        padding: 15px;
-        border-radius: 10px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        text-align: center;
     }
-    input,select,button {
+
+    input,
+    select,
+    button {
         width: 100%;
-        height: 40px;
-        margin: 3px;
-        border-radius: 10px;
+        height: 45px;
+        margin: 8px 0;
+        padding: 0 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    button {
+        background-color: #2c3e50;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+
+    button:hover {
+        background-color: #34495e;
+    }
+
+    a {
+        display: inline-block;
+        margin-top: 15px;
+        text-decoration: none;
+        color: #3498db;
+        font-size: 0.9rem;
+        margin: 0 10px;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    #kopi,
+    #menunonkopi,
+    #rasa {
+        width: 100%;
     }
 </style>
 
@@ -115,7 +158,6 @@ if (isset($_POST['kirim'])) {
                     <input type="text" name="telepon" placeholder="masukan no telpon">
                     <br>
                     <button name="kirim">kirim</button>
-                    <a href="Pesanan.php">kopi</a>
                     <a href="nonkopi.php">nonkopi</a>
                 </form>
 
